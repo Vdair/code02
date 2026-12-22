@@ -265,11 +265,13 @@ class Film:
             act = sorted(bad & {'react', 'lean', 'tilt', 'gaze', 'pose', 'hands', 'arms', 'at', 'drop'})
             raise FilmError(f'：未知字段 {sorted(bad)} → 可用 {sorted(LOOK_KEYS | CAST_EXTRA)}'
                             + (f"；{'、'.join(act)} 是表演字段，写在镜头的 actors 里" if act else ''))
-        if v.get('hair', 'short') not in ('short', 'side', 'bun'):
-            raise FilmError('.hair：只能是 short/side/bun')
-        for field in ('glasses', 'hoodie'):
+        if v.get('hair', 'short') not in ('short', 'side', 'bun', 'buzz', 'bald', 'bob', 'ponytail'):
+            raise FilmError('.hair：只能是 short/side/bun/buzz/bald/bob/ponytail')
+        for field in ('glasses', 'hoodie', 'beard'):
             if field in v and not isinstance(v[field], bool):
                 raise FilmError(f'.{field}：只能是 true/false')
+        if 'girth' in v and (not num(v['girth']) or not 0.65 <= float(v['girth']) <= 1.7):
+            raise FilmError('.girth：写 0.65–1.7 之间的数（1 为标准，>1 更宽，<1 更瘦）')
         if v.get('style', 'profile') not in ('profile', 'classic'):
             raise FilmError('.style：只能是 profile/classic')
         self.cast[who] = Look(**{k: tuple(x) if isinstance(x, list) else x for k, x in v.items() if k in LOOK_KEYS})

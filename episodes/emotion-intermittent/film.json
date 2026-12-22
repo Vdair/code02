@@ -1,0 +1,835 @@
+{
+  "title": "忽冷忽热",
+  "note": "情感博弈 · 间歇性强化｜60 秒无旁白字幕动画。前 8 秒给出他忽冷忽热的日常，8–16.8 秒抽牌揭示“间歇性强化”，后段解释为什么偶尔的甜更让人上瘾。",
+  "fps": 60,
+  "music": {
+    "seconds": 60.0,
+    "start": 180.03,
+    "anchor": {
+      "cue": "reveal",
+      "at": 192.03
+    },
+    "end_cue": "black",
+    "tail": 0.5
+  },
+  "cast": {
+    "K": {
+      "name": "林溪",
+      "hair": "side",
+      "glasses": false,
+      "hoodie": false,
+      "girth": 0.86,
+      "scale": 1.46,
+      "accent": "#ffb4a2",
+      "cuff": [
+        "#ffb4a2"
+      ],
+      "facing": 1,
+      "arm": [
+        140,
+        132
+      ],
+      "hand": 14,
+      "body": "#2a1f2e",
+      "rim": "#e6d4ff"
+    },
+    "A": {
+      "name": "阿拓",
+      "hair": "short",
+      "glasses": false,
+      "hoodie": true,
+      "girth": 0.82,
+      "scale": 1.62,
+      "accent": "#ffb03a",
+      "cuff": [
+        "#ffb03a"
+      ],
+      "facing": 1,
+      "arm": [
+        150,
+        142
+      ],
+      "hand": 15,
+      "body": "#1c2333",
+      "rim": "#ffe0a8"
+    }
+  },
+  "cues": [
+    {
+      "id": "open",
+      "frame": 0,
+      "action": "她等他消息的日常"
+    },
+    {
+      "id": "cold",
+      "frame": 156,
+      "action": "冷：一句在忙，没有解释"
+    },
+    {
+      "id": "warm",
+      "frame": 300,
+      "action": "热：突然的温柔让一切回温"
+    },
+    {
+      "id": "cards",
+      "frame": 480,
+      "action": "抽牌段开始：胸口爆卡"
+    },
+    {
+      "id": "reveal",
+      "pos": 0.2,
+      "role": "impact",
+      "action": "音乐落点：卡片爆出，揭示“间歇性强化”"
+    },
+    {
+      "id": "card_end",
+      "frame": 1008,
+      "action": "抽牌段结束"
+    },
+    {
+      "id": "turn",
+      "frame": 1200,
+      "action": "热之后又冷：她开始怪自己"
+    },
+    {
+      "id": "wait",
+      "frame": 1440,
+      "action": "等：只要再给一点甜"
+    },
+    {
+      "id": "loop",
+      "frame": 1740,
+      "action": "偶尔奖励出现"
+    },
+    {
+      "id": "reward",
+      "frame": 2040,
+      "action": "奖励之后的不确定"
+    },
+    {
+      "id": "truth",
+      "frame": 2400,
+      "action": "点破：冷热是训练不是爱"
+    },
+    {
+      "id": "cut",
+      "frame": 2760,
+      "action": "切断"
+    },
+    {
+      "id": "close",
+      "frame": 3120,
+      "action": "收束金句"
+    },
+    {
+      "id": "black",
+      "frame": 3570,
+      "action": "切黑"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "from": "open",
+      "set": "home",
+      "variant": "night_lamp",
+      "stamp": "23:40",
+      "note": "她一个人坐在家里，手机放在旁边；手机亮起，等一条消息",
+      "clock": "23:40",
+      "lamp": true,
+      "cam": [
+        [
+          "open",
+          [
+            960,
+            540,
+            1.0
+          ]
+        ],
+        [
+          "cold",
+          [
+            940,
+            520,
+            1.04
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "K",
+          "pose": "seated",
+          "at": "home.seat",
+          "gaze": "phone",
+          "hands": "K.rest",
+          "lean": [
+            [
+              "open",
+              12
+            ],
+            [
+              "cold",
+              10
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "ph",
+          "at": "home.side",
+          "lit": true
+        }
+      ],
+      "fx": [
+        {
+          "type": "vignette",
+          "strength": 0.25
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "from": "cold",
+      "set": "phone_cu",
+      "mode": "chat",
+      "note": "冷：她问今晚回不回来，他只回“在忙”，没有解释",
+      "chat": {
+        "title": "阿拓",
+        "avatar": "#ffb03a",
+        "msgs": [
+          {
+            "side": "out",
+            "text": "今晚回来吗？",
+            "at": 162
+          },
+          {
+            "side": "in",
+            "text": "在忙",
+            "at": 192
+          },
+          {
+            "side": "out",
+            "text": "又加班？",
+            "at": 216
+          },
+          {
+            "side": "in",
+            "text": "晚点说",
+            "at": 246
+          },
+          {
+            "side": "out",
+            "text": "好",
+            "at": 270
+          }
+        ]
+      },
+      "cam": [
+        [
+          "cold",
+          [
+            960,
+            500,
+            1.16
+          ]
+        ],
+        [
+          "warm",
+          [
+            960,
+            500,
+            1.22
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "s3",
+      "from": "warm",
+      "set": "phone_cu",
+      "mode": "chat",
+      "note": "热：他突然说想你，她立刻又重新燃起期待",
+      "chat": {
+        "title": "阿拓",
+        "avatar": "#ffb03a",
+        "msgs": [
+          {
+            "side": "in",
+            "text": "想你了",
+            "at": 320
+          },
+          {
+            "side": "out",
+            "text": "真的？",
+            "at": 350
+          },
+          {
+            "side": "in",
+            "text": "明天见",
+            "at": 382
+          },
+          {
+            "side": "out",
+            "text": "好",
+            "at": 420
+          }
+        ]
+      },
+      "cam": [
+        [
+          "warm",
+          [
+            960,
+            500,
+            1.18
+          ]
+        ],
+        [
+          "cards",
+          [
+            960,
+            500,
+            1.12
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "s4",
+      "from": "cards",
+      "set": "plain",
+      "note": "抽牌段：八秒切入黑底，胸口爆出五张卡，扫描停在 IV 号，标题“间歇性强化”",
+      "colors": [
+        "#070910",
+        "#05060a"
+      ],
+      "fx": [
+        {
+          "type": "card_draw",
+          "at": "reveal"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "from": "card_end",
+      "set": "home",
+      "variant": "night_lamp",
+      "stamp": "00:10",
+      "note": "热的时候，她以为他回来了",
+      "clock": "00:10",
+      "lamp": true,
+      "cam": [
+        [
+          "card_end",
+          [
+            940,
+            520,
+            1.02
+          ]
+        ],
+        [
+          "turn",
+          [
+            930,
+            515,
+            1.06
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "K",
+          "pose": "seated",
+          "at": "home.seat",
+          "gaze": "phone",
+          "hands": "K.rest",
+          "lean": [
+            [
+              "card_end",
+              12
+            ],
+            [
+              "turn",
+              8
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "ph",
+          "at": "home.side",
+          "lit": true
+        }
+      ],
+      "fx": [
+        {
+          "type": "vignette",
+          "strength": 0.25
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "from": "turn",
+      "set": "phone_cu",
+      "mode": "chat",
+      "note": "冷：他忙起来，她开始怀疑是不是自己太敏感",
+      "chat": {
+        "title": "阿拓",
+        "avatar": "#ffb03a",
+        "msgs": [
+          {
+            "side": "in",
+            "text": "在忙",
+            "at": 1230
+          },
+          {
+            "side": "out",
+            "text": "我等你说完",
+            "at": 1260
+          },
+          {
+            "side": "in",
+            "text": "别等了",
+            "at": 1290
+          },
+          {
+            "side": "out",
+            "text": "好",
+            "at": 1320
+          }
+        ]
+      },
+      "cam": [
+        [
+          "turn",
+          [
+            960,
+            500,
+            1.16
+          ]
+        ],
+        [
+          "wait",
+          [
+            960,
+            500,
+            1.2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "s7",
+      "from": "wait",
+      "set": "home",
+      "variant": "night_lamp",
+      "stamp": "第二天",
+      "note": "她仍然在等；只要他再给一点甜，她就还能再等下去",
+      "clock": "21:30",
+      "lamp": true,
+      "cam": [
+        [
+          "wait",
+          [
+            960,
+            520,
+            1.0
+          ]
+        ],
+        [
+          "loop",
+          [
+            950,
+            510,
+            1.04
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "K",
+          "pose": "seated",
+          "at": "home.seat",
+          "gaze": "phone",
+          "hands": "K.rest",
+          "lean": [
+            [
+              "wait",
+              18
+            ],
+            [
+              "loop",
+              12
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "ph",
+          "at": "home.side",
+          "lit": true
+        }
+      ],
+      "fx": [
+        {
+          "type": "vignette",
+          "strength": 0.25
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "from": "loop",
+      "set": "phone_cu",
+      "mode": "chat",
+      "note": "偶尔的奖励：他突然说想你了",
+      "chat": {
+        "title": "阿拓",
+        "avatar": "#ffb03a",
+        "msgs": [
+          {
+            "side": "in",
+            "text": "想你了",
+            "at": 1770
+          },
+          {
+            "side": "out",
+            "text": "我也想你",
+            "at": 1800
+          },
+          {
+            "side": "in",
+            "text": "明天见",
+            "at": 1830
+          },
+          {
+            "side": "out",
+            "text": "好",
+            "at": 1860
+          }
+        ]
+      },
+      "cam": [
+        [
+          "loop",
+          [
+            960,
+            500,
+            1.16
+          ]
+        ],
+        [
+          "reward",
+          [
+            960,
+            500,
+            1.2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "s9",
+      "from": "reward",
+      "set": "home",
+      "variant": "eve",
+      "stamp": "反复",
+      "note": "像老虎机：不知道下一次是空还是中奖",
+      "clock": "02:10",
+      "lamp": true,
+      "cam": [
+        [
+          "reward",
+          [
+            960,
+            520,
+            1.02
+          ]
+        ],
+        [
+          "truth",
+          [
+            940,
+            515,
+            1.08
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "K",
+          "pose": "seated",
+          "at": "home.seat",
+          "gaze": "phone",
+          "hands": "K.rest",
+          "lean": [
+            [
+              "reward",
+              14
+            ],
+            [
+              "truth",
+              20
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "ph",
+          "at": "home.side",
+          "lit": true
+        }
+      ],
+      "fx": [
+        {
+          "type": "vignette",
+          "strength": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "from": "truth",
+      "set": "phone_cu",
+      "mode": "chat",
+      "note": "点破：他不用一直对你好，只要别让你彻底死心",
+      "chat": {
+        "title": "阿拓",
+        "avatar": "#ffb03a",
+        "msgs": [
+          {
+            "side": "in",
+            "text": "在忙",
+            "at": 2430
+          },
+          {
+            "side": "out",
+            "text": "好",
+            "at": 2460
+          },
+          {
+            "side": "in",
+            "text": "晚点说",
+            "at": 2490
+          },
+          {
+            "side": "out",
+            "text": "我等你",
+            "at": 2520
+          }
+        ]
+      },
+      "cam": [
+        [
+          "truth",
+          [
+            960,
+            500,
+            1.16
+          ]
+        ],
+        [
+          "cut",
+          [
+            960,
+            500,
+            1.2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "s11",
+      "from": "cut",
+      "set": "home",
+      "variant": "dark",
+      "stamp": "很久以后",
+      "note": "这不是爱，是训练",
+      "clock": "23:50",
+      "lamp": true,
+      "cam": [
+        [
+          "cut",
+          [
+            960,
+            520,
+            1.0
+          ]
+        ],
+        [
+          "close",
+          [
+            930,
+            510,
+            1.06
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "K",
+          "pose": "seated",
+          "at": "home.seat",
+          "gaze": "phone",
+          "hands": "K.rest",
+          "lean": [
+            [
+              "cut",
+              20
+            ],
+            [
+              "close",
+              24
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "ph",
+          "at": "home.side",
+          "lit": true
+        }
+      ],
+      "fx": [
+        {
+          "type": "vignette",
+          "strength": 0.35
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "from": "close",
+      "set": "plain",
+      "colors": [
+        "#070910",
+        "#05060a"
+      ],
+      "note": "收束金句",
+      "fx": [
+        {
+          "type": "title",
+          "from": 3150,
+          "to": 3560,
+          "text": "忽冷忽热",
+          "sub": "情感博弈 · 间歇性强化",
+          "size": 0.09,
+          "y": 0.36
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "from": 20,
+      "to": 140,
+      "text": "他说忙，却偶尔又很温柔。"
+    },
+    {
+      "from": 170,
+      "to": 294,
+      "text": "她等到的，只有一句“在忙”。",
+      "pos": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "from": 318,
+      "to": 466,
+      "text": "可偶尔，他也会突然很温柔。",
+      "pos": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "from": 1020,
+      "to": 1190,
+      "text": "热的时候，她以为他回来了。"
+    },
+    {
+      "from": 1220,
+      "to": 1430,
+      "text": "冷的时候，她开始怪自己。",
+      "pos": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "from": 1470,
+      "to": 1595,
+      "text": "可只要他再给一点甜，"
+    },
+    {
+      "from": 1595,
+      "to": 1720,
+      "text": "她就还能再等下去。"
+    },
+    {
+      "from": 1770,
+      "to": 2010,
+      "text": "偶尔的奖励，比一直不给更让人上头。",
+      "pos": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "from": 2070,
+      "to": 2225,
+      "text": "像老虎机：你不知道下一次，"
+    },
+    {
+      "from": 2225,
+      "to": 2380,
+      "text": "是空，还是中奖。"
+    },
+    {
+      "from": 2430,
+      "to": 2580,
+      "text": "所以他不用一直对你好，",
+      "pos": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "from": 2580,
+      "to": 2730,
+      "text": "只要别让你彻底死心。",
+      "pos": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "from": 2790,
+      "to": 3090,
+      "text": "这不是爱，是训练。"
+    },
+    {
+      "from": 3150,
+      "to": 3350,
+      "text": "让你放不下的，不是他，"
+    },
+    {
+      "from": 3350,
+      "to": 3550,
+      "text": "是下一次不确定的甜。"
+    }
+  ]
+}

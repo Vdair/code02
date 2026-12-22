@@ -1,5 +1,8 @@
 # local environment and outputs (never commit)
 .venv/
+# generated intermediates from visual experiments
+experiments/*/out/frames/
+experiments/*/out/stills/
 __pycache__/
 *.pyc
 episodes/

@@ -81,7 +81,7 @@
 人物写法 `{"who":"A","pose":"seated|standing|bust","at":锚点/坐标/关键帧}`；lean 前倾像素（+朝右）；tilt 头部弧度（±0.35，朝右负值抬头，朝左正值抬头）；drop 下沉；gaze 看向锚点或坐标；hands 省略=垂放，`[]`=不画；rim、facing 覆盖 cast（`[["turn",1]]` 瞬间翻面）；visible。
 锚点 `A.x`，相对颈部（scale 1 朝右；乘 scale，朝左 x 取反）：head 0,-70 top 0,-134 mouth 58,-48 shoulder 22,34 chest 40,120 read 182,124 rest 61,205 lap 107,236；waist 坐 96,200 站 97,220；hip 坐 98,235 站 99,266；hand hand2 手腕。站立人物的腿总是画到画面底边：不能真的站在凳子、台阶上，要表现站高处就用道具挡住下半身或切 bust 近景。
 hands：一只手 = `[x,y]`、`"A.rest"` 或关键帧 `[["open",[830,668]],["hit+8","A.mouth"]]`；两只手 = `[手1, 手2]`。
-cast：style 默认 profile（动漫侧影），旧造型可指定 classic。hair short/side/bun（偏分连帽衫、外翘短发、盘发），glasses、hoodie 分别为 true/false（仅 profile 可用，默认 short 戴圆框眼镜、穿连帽衫，其余发型默认关闭），body，rim，accent，cuff [色]，facing 1/-1，scale 1.4，arm [上臂,前臂]，tie，hand，name。剪影人物的可调范围就是这些字段；要别的造型写 custom.py。
+cast：style 默认 profile（动漫侧影），旧造型可指定 classic。hair short/side/bun/buzz/bald/bob/ponytail（后四个是新增寸头/秃顶/波波/马尾），glasses、hoodie、beard 分别为 true/false（仅 profile 可用，默认 short 戴圆框眼镜、穿连帽衫，其余发型默认关闭），girth 0.65–1.7（体型宽度，1 标准，>1 更胖，<1 更瘦），body，rim，accent，cuff [色]，facing 1/-1，scale 1.4（身高比例），arm [上臂,前臂]，tie，hand，name。剪影人物的可调范围就是这些字段；要别的造型写 custom.py。
 
 **道具** 通用：type id at layer(back/front/over) visible held_by grip clue **drop**。
 - `drop`：从画面上方按重力落下，**接触帧正好在 cue 上**：`"drop": "hit1"` 或 `{"at": "hit1", "h": 1100, "bounce": 1}`。h 是下落高度（像素，1100 约 0.36 s，越高越久），bounce 是落地弹跳倍数（1 = 16 px，2 更夸张，0 不弹）。连续落物：b2 的 at 写 `"b1.top"` 就叠在上面。

@@ -97,7 +97,7 @@ class Painter:
 class Look:
     body: str = '#121a33'
     rim: str = '#f4c88c'          # thin environment light around the silhouette
-    hair: str = 'short'           # short | side | bun
+    hair: str = 'short'           # short | side | bun | buzz | bald | bob | ponytail
     accent: str = '#5aa0e6'       # collar, hair clip
     cuff: tuple = ('#5aa0e6',)    # one colour, or several for stripes
     facing: int = 1               # +1 faces screen right, -1 left, 0 back to camera
@@ -106,6 +106,8 @@ class Look:
     style: str = "profile"        # profile | classic
     glasses: bool = None          # None = only on short hair in profile style
     hoodie: bool = None           # same default, independently adjustable
+    girth: float = 1.0            # body/arm width multiplier (0.65 slim .. 1.6 heavy)
+    beard: bool = None            # chin/jaw beard in the profile style
 
 @dataclass
 class Arm:
@@ -116,11 +118,12 @@ class Arm:
 
 def _parts(look, x, y, lean, tilt, swing, arms):
     s = look.scale; fc = look.facing or 1
+    g = clamp(float(getattr(look, 'girth', 1.0) or 1.0), .65, 1.7)
     nx, ny = x+lean*s, y
     hx, hy = nx+math.sin(tilt)*70*s, ny-70*s*math.cos(tilt)
-    body = [('poly', [(nx-38*s, y+4*s), (nx+38*s, y+4*s), (nx+92*s, y+34*s), (x+104*s, y+280*s),
-                      (x-104*s, y+280*s), (nx-92*s, y+34*s)]),
-            ('poly', [(nx-22*s, ny+20*s), (nx+22*s, ny+20*s), (hx+18*s, hy+20*s), (hx-18*s, hy+20*s)]),
+    body = [('poly', [(nx-38*s*g, y+4*s), (nx+38*s*g, y+4*s), (nx+92*s*g, y+34*s), (x+104*s*g, y+280*s),
+                      (x-104*s*g, y+280*s), (nx-92*s*g, y+34*s)]),
+            ('poly', [(nx-22*s*g, ny+20*s), (nx+22*s*g, ny+20*s), (hx+18*s, hy+20*s), (hx-18*s, hy+20*s)]),
             ('circle', hx, hy, 58*s)]
     if look.hair == 'short':
         body += [('circle', hx-fc*8*s, hy-12*s, 58*s),
@@ -131,6 +134,17 @@ def _parts(look, x, y, lean, tilt, swing, arms):
                  ('poly', [(hx-fc*40*s, hy-44*s), (hx-fc*92*s+sw, hy+4*s), (hx-fc*84*s+sw*1.6, hy+66*s), (hx-fc*52*s, hy+8*s)])]
     elif look.hair == 'bun':
         body += [('circle', hx, hy-4*s, 56*s), ('circle', hx-fc*8*s, hy-62*s, 26*s)]
+    elif look.hair == 'buzz':
+        body += [('circle', hx-fc*6*s, hy-11*s, 57*s)]
+    elif look.hair == 'bob':
+        body += [('circle', hx-fc*7*s, hy-12*s, 57*s),
+                 ('poly', [(hx-fc*40*s, hy-44*s), (hx-fc*74*s, hy-10*s), (hx-fc*72*s, hy+36*s),
+                           (hx-fc*50*s, hy+58*s), (hx-fc*30*s, hy+30*s), (hx-fc*36*s, hy-8*s)])]
+    elif look.hair == 'ponytail':
+        sw = clamp(swing, -.65, .65)*44*s*fc
+        body += [('circle', hx-fc*6*s, hy-13*s, 57*s),
+                 ('poly', [(hx-fc*42*s, hy-48*s), (hx-fc*84*s+sw, hy-14*s), (hx-fc*92*s+sw*1.5, hy+42*s),
+                           (hx-fc*64*s+sw, hy+34*s), (hx-fc*56*s, hy-6*s)])]
     if look.facing:
         body.append(('poly', [(hx+fc*52*s, hy-8*s), (hx+fc*66*s, hy+8*s), (hx+fc*50*s, hy+14*s)]))  # nose
     else:
@@ -138,19 +152,20 @@ def _parts(look, x, y, lean, tilt, swing, arms):
     limbs, cuffs, hands = [], [], []
     a, b = look.arm[0]*s, look.arm[1]*s
     for arm in arms:
-        sh = (nx+fc*arm.shoulder[0]*s, ny+arm.shoulder[1]*s)
+        sh = (nx+fc*arm.shoulder[0]*s*g, ny+arm.shoulder[1]*s)
         el, wr = ik(sh, arm.to, a, b, arm.bend)
         limbs.append([sh, el, wr])
         ux, uy = wr[0]-el[0], wr[1]-el[1]; L = math.hypot(ux, uy) or 1
         cuffs.append(((wr[0]-ux/L*44*s, wr[1]-uy/L*44*s), (wr[0]-ux/L*26*s, wr[1]-uy/L*26*s)))
         if arm.hand:
-            hands.append((wr[0]+ux/L*arm.hand*.5*s, wr[1]+uy/L*arm.hand*.5*s, arm.hand*s))
+            hands.append((wr[0]+ux/L*arm.hand*.5*s, wr[1]+uy/L*arm.hand*.5*s, arm.hand*s*math.sqrt(g)))
     return body, limbs, cuffs, hands, (hx, hy)
 
 def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, head, limbs, slip):
     """Flat cutout in the same coordinate system as the classic rig."""
     from PIL import ImageColor
     s, fc = look.scale, look.facing or 1
+    g = clamp(float(getattr(look, 'girth', 1.0) or 1.0), .65, 1.7)
     nx = x + lean*s
     hx, hy = head
     ink, edge, accent = look.body, look.rim, look.accent
@@ -167,7 +182,7 @@ def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, he
     if layer in ('all', 'body'):
         # Body tapers from the moving shoulders to fixed hips.
         def coat(u, v):
-            return mix(nx, x, clamp((v-25)/236))+fc*u*s, y+v*s
+            return mix(nx, x, clamp((v-25)/236))+fc*u*s*g, y+v*s
         def panel(col, *pts):
             pen.poly([coat(*q) for q in pts], col)
         back = [(-69,264),(-61,195),(-67,87),(-64,49),(-57,31),(-43,20),(-20,10)]
@@ -209,16 +224,28 @@ def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, he
             pen.circle(*h(-44,-53), 27*s, glint)
             pen.circle(*h(-43,-52), 26*s, dark)
             cut(accent, (-67,-26),(-30,-54),(-28,-51),(-60,-26))
+        if look.hair == 'ponytail':
+            tail = [(-42,-50),(-80,-28),(-94+drift*.7,14),(-88+drift,58),(-68+drift,50),(-58,0)]
+            cut(dark,*tail)
+            trace([(-44,-44),(-74,-26),(-89+drift*.7,10)],1.5,seam)
+            cut(accent, (-48,-52),(-40,-58),(-36,-50),(-44,-44))
         if not look.facing:
             cap = [(-51,-6),(-54,-28),(-42,-51),(-21,-65),(8,-68),(34,-57),
                    (50,-37),(55,-9),(48,16),(31,37),(32,47),(11,40),(0,46),(-30,36)]
             for side in (-1,1):
                 pen.ellipse(*h(51*side,5), 8*s, 13*s, ink)
-            cut(dark,*cap)
-            trace(cap[:8])
-            if look.hair == 'side':
-                cut(dark,(-53,-14),(-68+drift,60),(drift,47),(63+drift,59),(51,-23))
-                cut(accent,(-46,-42),(-40,-49),(-34,-42),(-40,-35))
+            if look.hair != 'bald':
+                cut(dark,*cap)
+                trace(cap[:8] if look.hair != 'buzz' else cap[:4])
+                if look.hair == 'side':
+                    cut(dark,(-53,-14),(-68+drift,60),(drift,47),(63+drift,59),(51,-23))
+                    cut(accent,(-46,-42),(-40,-49),(-34,-42),(-40,-35))
+                elif look.hair == 'bob':
+                    cut(dark,(-53,-14),(-66,42),(-38,60),(0,48),(50,60),(64,42),(51,-23))
+                    cut(accent,(-46,-42),(-40,-49),(-34,-42),(-40,-35))
+                elif look.hair == 'ponytail':
+                    cut(dark,(-51,-20),(-70,14),(-68+drift,64),(-50+drift,56),(-45,8),(48,-20))
+                    cut(accent,(-48,-50),(-40,-57),(-35,-49),(-44,-43))
         else:
             jaw = [(38,-43),(50,-25),(51,-13),(49,-6),(52,0),(61,9),(60,11),
                    (53,13),(54,18),(49,20),(53,22),(49,26),(48,35),(44,39),
@@ -226,6 +253,9 @@ def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, he
             cut(ink,*jaw)
             trace(jaw[1:16],1.65)
             cut(light,(15,27),(43,37),(48,32),(44,39),(33,38))
+            if look.beard:
+                cut(dark,(4,26),(20,24),(34,27),(43,31),(48,36),(45,41),(36,40),(24,38),(10,34),(-8,33),(-20,30),(-16,25),(-2,28))
+                trace([(6,30),(20,29),(32,32),(42,36)],1.3,seam)
             if look.hair == 'short':
                 # A curved part above close-cut sides. The near lock frames the eye.
                 top = [(-51,12),(-57,0),(-59,-16),(-57,-31),(-51,-45),(-41,-55),
@@ -246,6 +276,14 @@ def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, he
                 cut(light,(27,-55),(43,-56),(54,-52),(62,-44),(65,-34),(55,-46),(44,-51))
                 cut(ink,(-33,-20),(-8,-27),(8,-40),(16,-52),(13,-40),(4,-30),(-10,-23))
                 trace([(-14,-1),(-11,5)],1.8,seam)
+            elif look.hair == 'bald':
+                pass
+            elif look.hair == 'buzz':
+                top = [(-51,10),(-55,-6),(-54,-25),(-47,-42),(-34,-54),(-17,-60),(1,-60),
+                       (18,-56),(32,-48),(43,-38),(50,-26),(53,-10)]
+                cut(dark,*top)
+                trace(top[:9])
+                cut(light,(-48,-30),(-38,-46),(-22,-54),(-5,-55),(9,-52),(-9,-48),(-26,-42),(-40,-34))
             else:
                 top = [(-56,1),(-56,-22),(-51,-40),(-42,-53),(-27,-64),(-8,-68),
                        (11,-67),(29,-61),(44,-49),(54,-34),(59,-14)]
@@ -253,6 +291,12 @@ def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, he
                     locks = [(40,-22),(22,-35),(16,-20),(3,-7),(-4,16),(0,28),
                              (12,36),(0,42),(-29+drift,36),(-56+drift,45),
                              (-72+drift,42),(-86+drift,30),(-68+drift,29),(-57,15)]
+                elif look.hair == 'bob':
+                    locks = [(40,-22),(22,-35),(16,-20),(3,-7),(-4,16),(0,28),(12,36),
+                             (-4,46),(-28,50),(-52,40),(-64,18),(-59,-8),(-49,-24)]
+                elif look.hair == 'ponytail':
+                    locks = [(33,-26),(24,-21),(11,-8),(8,12),(2,-4),(-6,-5),(-9,7),
+                             (-1,16),(-17,15),(-31,27),(-33,38),(-43,26),(-53,8)]
                 else:
                     locks = [(33,-26),(24,-21),(11,-8),(8,12),(2,-4),(-6,-5),(-9,7),
                              (-1,16),(-17,15),(-31,27),(-33,38),(-43,26),(-53,8)]
@@ -262,6 +306,11 @@ def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, he
                 cut(light,(10,-12),(8,17),(14,31),(6,24))
                 if look.hair == 'side':
                     trace([(-57,15),(-68+drift,29),(-86+drift,30)],1.8)
+                    cut(accent,(-46,-42),(-40,-49),(-34,-42),(-40,-35))
+                elif look.hair == 'bob':
+                    trace([(-57,15),(-60+drift*.35,30),(-45+drift*.35,43)],1.8)
+                    cut(accent,(-46,-42),(-40,-49),(-34,-42),(-40,-35))
+                elif look.hair == 'ponytail':
                     cut(accent,(-46,-42),(-40,-49),(-34,-42),(-40,-35))
             glasses = look.hair == 'short' if look.glasses is None else look.glasses
             if glasses:
@@ -290,9 +339,10 @@ def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, he
                 cut(seam,(u-9,v-9),(u-4,v-12),(u+5,v-11),(u+8,v-9),(u-4,v-9))
 
     if layer in ('all', 'arms'):
+        aw = math.sqrt(g)
         for arm, (sh, el, wr) in zip(arms, limbs):
             # Both sleeve sections share the elbow, even when the forearm folds back.
-            for i,(p,q,r0,r1) in enumerate(((sh,el,27,20),(el,wr,20,13))):
+            for i,(p,q,r0,r1) in enumerate(((sh,el,27*aw,20*aw),(el,wr,20*aw,13*aw))):
                 length = math.dist(p,q) or 1
                 ux,uy = (q[0]-p[0])/length,(q[1]-p[1])/length
                 def offset(t, w):
@@ -308,13 +358,14 @@ def _profile(pen, look, x, y, lean, tilt, gaze, swing, arms, rim, eye, layer, he
                 shape(ink,(start,-r0),(0,-r1),(0,r1),(start,r0))
                 shape(light,(start,-r0),(start*.45,-r1),(start*.8,2-r0),(start+6,-r0+7))
                 shape(dark,(start,r0-2),(-28,r1-11),(-39,r1-3),(-6,r1-6),(0,r1))
-            shape(dark,(-32,-16),(-5,-14),(-5,14),(-32,16))
+            hw = 16*aw
+            shape(dark,(-32,-hw),(-5,-hw+2),(-5,hw-2),(-32,hw))
             for j,col in enumerate(look.cuff):
                 t = -30+13*j/len(look.cuff)
                 z = t+13/len(look.cuff)
-                shape(col,(t,-16),(z,-16),(z,16),(t,16))
+                shape(col,(t,-hw),(z,-hw),(z,hw),(t,hw))
             if arm.hand:
-                k = arm.hand/17
+                k = arm.hand/17*aw
                 pts = [(-8,-10),(2,-12),(9,-16),(15,-16),(17,-13),(14,-10),(21,-9),
                        (25,-5),(26,1),(23,8),(17,12),(5,12),(-8,9)]
                 palm = [offset(t*k,w*k) for t,w in pts]
@@ -343,7 +394,7 @@ def person(pen, look, x, y, *, lean=0., tilt=0., gaze=None, swing=0., arms=(), r
                     pen.circle(v[0], v[1], v[2]+grow, colour)
         if do_arms:
             for pts in limbs:
-                pen.line(pts, 40*s+grow*2, colour)
+                pen.line(pts, 40*s*math.sqrt(clamp(float(getattr(look, 'girth', 1.0) or 1.0), .65, 1.7))+grow*2, colour)
             for hx, hy, r in hands:
                 pen.circle(hx, hy, r+grow, colour)
     if rim:

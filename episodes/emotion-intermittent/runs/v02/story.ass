@@ -1,0 +1,29 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Story,Hiragino Sans GB,84,&H00FFFFFF,&H00FFFFFF,&H22160E08,&H88050302,-1,0,0,0,100,100,0,0,1,4.03,3,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.49,0:00:02.33,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}他说忙，却偶尔又很温柔。
+Dialogue: 0,0:00:02.99,0:00:04.89,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,985,960,972,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}她等到的，只有一句“在忙”。
+Dialogue: 0,0:00:05.49,0:00:07.76,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,985,960,972,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}可偶尔，他也会突然很温柔。
+Dialogue: 0,0:00:16.99,0:00:19.83,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}热的时候，她以为他回来了。
+Dialogue: 0,0:00:20.36,0:00:23.83,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,985,960,972,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}冷的时候，她开始怪自己。
+Dialogue: 0,0:00:24.49,0:00:26.58,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}可只要他再给一点甜，
+Dialogue: 0,0:00:26.99,0:00:28.66,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}她就还能再等下去。
+Dialogue: 0,0:00:29.49,0:00:33.49,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,985,960,972,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}偶尔的奖励，比一直不给更让人上头。
+Dialogue: 0,0:00:34.49,0:00:37.08,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}像老虎机：你不知道下一次，
+Dialogue: 0,0:00:37.24,0:00:39.66,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}是空，还是中奖。
+Dialogue: 0,0:00:40.49,0:00:42.99,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,985,960,972,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}所以他不用一直对你好，
+Dialogue: 0,0:00:42.99,0:00:45.49,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,985,960,972,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}只要别让你彻底死心。
+Dialogue: 0,0:00:46.49,0:00:51.49,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}这不是爱，是训练。
+Dialogue: 0,0:00:52.49,0:00:55.83,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}让你放不下的，不是他，
+Dialogue: 0,0:00:55.99,0:00:59.16,Story,,0,0,0,,{\an5\fs84\fsp2.35\blur0.4}{\move(960,942,960,929,0,160)}{\fscx104\fscy104\t(0,160,0.55,\fscx100\fscy100)}{\1c&HEBFAFF&}是下一次不确定的甜。

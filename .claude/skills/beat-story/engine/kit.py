@@ -219,6 +219,7 @@ def actor_geo(ctx, a, look, at):
     y += ctx.val(a.get('drop'), 0)
     lean, tilt = ctx.val(a.get('lean'), 0), ctx.val(a.get('tilt'), 0)
     s, fc = look.scale, (look.facing or 1)
+    g = clamp(float(getattr(look, 'girth', 1.0) or 1.0), .65, 1.7)
     if a.get('react'):
         v=reaction.response(ctx,'flinch')*a['react']
         lean-=v*21
@@ -227,12 +228,12 @@ def actor_geo(ctx, a, look, at):
     k = s / 1.4
     nx = x + lean * s
     head = (nx + math.sin(tilt) * 70 * s, y - 70 * s * math.cos(tilt))
-    sh = (nx + fc * 22 * s, y + 34 * s)
+    sh = (nx + fc * 22 * s * g, y + 34 * s)
 
     def front(dy):
         """On the torso's front outline at neck+dy*s, 4*s inside it (torso: 92*s at the shoulder → 104*s at the hem)."""
         u = (dy - 34) / 246
-        return ((nx + fc * 92 * s) * (1 - u) + (x + fc * 104 * s) * u - fc * 4 * s, y + dy * s)
+        return ((nx + fc * 92 * s * g) * (1 - u) + (x + fc * 104 * s * g) * u - fc * 4 * s * g, y + dy * s)
     seated = a.get('pose', 'seated') == 'seated'  # seated: thigh top meets the torso at 235*s
     g = dict(look=look, x=x, y=y, lean=lean, tilt=tilt, s=s, fc=fc, neck=(nx, y), head=head, shoulder=sh,
                 mouth=(head[0] + fc * 58 * s, head[1] + 22 * s), read=(sh[0] + fc * 160, sh[1] + 90),
@@ -258,20 +259,22 @@ def back_leg(look):
 
 def legs_seated(p, look, x, y, floor):
     fc, k = look.facing or 1, look.scale / 1.4
+    w = k * math.sqrt(clamp(float(getattr(look, 'girth', 1.0) or 1.0), .65, 1.7))
     hip, knee = (x - fc * 20 * k, y + 352 * k), (x + fc * 170 * k, y + 368 * k)
     foot, toe = (x + fc * 186 * k, floor), (x + fc * 252 * k, floor + 3)
     for col, g in ((look.rim, 3), (look.body, 0)):
-        p.line([hip, knee, foot], 66 * k + 2 * g, col)
-        p.line([foot, toe], 30 * k + 2 * g, col)
+        p.line([hip, knee, foot], 66 * w + 2 * g, col)
+        p.line([foot, toe], 30 * w + 2 * g, col)
 
 
 def legs_standing(p, look, x, y, lean):
     fc, k = look.facing or 1, look.scale / 1.4
+    w = k * math.sqrt(clamp(float(getattr(look, 'girth', 1.0) or 1.0), .65, 1.7))
     top = y + 372 * k
     for dx, col in ((26, back_leg(look)), (-8, look.body)):
         pts = [(x + fc * dx * k + lean * .25, top), (x + fc * dx * k + fc * 6, 1120)]
-        p.line(pts, 76 * k, look.rim if col == look.body else col)
-        p.line(pts, 70 * k, col)
+        p.line(pts, 76 * w, look.rim if col == look.body else col)
+        p.line(pts, 70 * w, col)
 
 
 def draw_actor(ctx, a, g, part, floor):
@@ -297,13 +300,14 @@ def draw_actor(ctx, a, g, part, floor):
             if ctx.film.motion:
                 x,y,lean=g['x'],g['y'],g['lean']
                 k=look.scale/1.4
+                w=k*math.sqrt(clamp(float(getattr(look,'girth',1.0) or 1.0),.65,1.7))
                 for side,col in [(-1,back_leg(look)),(1,look.body)]:
                     hip=(x+side*33*k+lean*.32,y+366*k)
                     knee=(x+side*43*k,(hip[1]+floor)/2)
                     foot=(x+side*52*k,floor-20*k)
-                    p.line([hip,knee,foot],66*k,look.rim)
-                    p.line([hip,knee,foot],60*k,col)
-                    p.line([foot,(foot[0]+(look.facing or 1)*37*k,foot[1])],39*k,col)
+                    p.line([hip,knee,foot],66*w,look.rim)
+                    p.line([hip,knee,foot],60*w,col)
+                    p.line([foot,(foot[0]+(look.facing or 1)*37*k,foot[1])],39*w,col)
             else:
                 legs_standing(p, look, g['x'], g['y'], g['lean'])
         if len(hands) > 1:
