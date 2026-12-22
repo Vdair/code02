@@ -1,0 +1,62 @@
+{
+  "noir_office": {
+    "tint": [14, 30, 52],
+    "tint_alpha": 0.24,
+    "vignette": 0.46,
+    "grain": 0.032,
+    "bloom": 0.16,
+    "contrast": 1.08,
+    "saturation": 0.88,
+    "rim_color": "#66dafa"
+  },
+  "warm_conspire": {
+    "tint": [46, 26, 16],
+    "tint_alpha": 0.20,
+    "vignette": 0.48,
+    "grain": 0.035,
+    "bloom": 0.20,
+    "contrast": 1.10,
+    "saturation": 0.94,
+    "rim_color": "#f4c95d"
+  },
+  "cold_daylight": {
+    "tint": [20, 32, 48],
+    "tint_alpha": 0.28,
+    "vignette": 0.44,
+    "grain": 0.028,
+    "bloom": 0.12,
+    "contrast": 1.14,
+    "saturation": 0.72,
+    "rim_color": "#8ec5ff"
+  },
+  "tension_red": {
+    "tint": [48, 14, 22],
+    "tint_alpha": 0.22,
+    "vignette": 0.56,
+    "grain": 0.038,
+    "bloom": 0.18,
+    "contrast": 1.16,
+    "saturation": 0.86,
+    "rim_color": "#ff6b57"
+  },
+  "elev_noir": {
+    "tint": [10, 22, 38],
+    "tint_alpha": 0.28,
+    "vignette": 0.58,
+    "grain": 0.036,
+    "bloom": 0.15,
+    "contrast": 1.12,
+    "saturation": 0.80,
+    "rim_color": "#66dafa"
+  },
+  "memory_amber": {
+    "tint": [72, 46, 20],
+    "tint_alpha": 0.26,
+    "vignette": 0.42,
+    "grain": 0.042,
+    "bloom": 0.24,
+    "contrast": 1.05,
+    "saturation": 0.84,
+    "rim_color": "#ffd27d"
+  }
+}
