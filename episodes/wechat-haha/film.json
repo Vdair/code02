@@ -1,0 +1,1262 @@
+{
+  "title": "多打一个“哈”",
+  "note": "三问：①观众先以为：小周深夜回消息太较真，一个人反复删改、加「呀」和「哈哈」。②改变局面：对面只回了一个「嗯」，他如临大敌。③最后一镜发现：镜头另一边，小黎也在删掉「嗯」、改成「嗯嗯！好的呀～哈哈」；再拉远，办公室人人都在做同样的事——你不是在搞笑，你是在防御。",
+  "fps": 60,
+  "music": {
+    "seconds": 40.0,
+    "anchor": {
+      "cue": "reveal",
+      "at": 192.03
+    },
+    "end_cue": "black",
+    "tail": 0.3
+  },
+  "cast": {
+    "A": {
+      "name": "小周",
+      "hair": "short",
+      "glasses": true,
+      "hoodie": true,
+      "accent": "#66dafa",
+      "cuff": [
+        "#66dafa"
+      ],
+      "facing": 1,
+      "scale": 1.4,
+      "arm": [
+        142,
+        134
+      ],
+      "body": "#101a31",
+      "rim": "#b6e7fe"
+    },
+    "B": {
+      "name": "小黎",
+      "hair": "bun",
+      "hoodie": false,
+      "accent": "#ff9f5a",
+      "cuff": [
+        "#ff9f5a"
+      ],
+      "facing": 1,
+      "scale": 1.38,
+      "arm": [
+        140,
+        132
+      ],
+      "body": "#2a1a2b",
+      "rim": "#ffd9a0"
+    },
+    "C": {
+      "name": "同事甲",
+      "hair": "side",
+      "accent": "#8a62c4",
+      "cuff": [
+        "#8a62c4"
+      ],
+      "facing": 1,
+      "scale": 1.36,
+      "arm": [
+        140,
+        132
+      ],
+      "body": "#14162a",
+      "rim": "#cfc6ff"
+    },
+    "D": {
+      "name": "同事乙",
+      "hair": "short",
+      "accent": "#7ccf6a",
+      "cuff": [
+        "#7ccf6a"
+      ],
+      "facing": -1,
+      "scale": 1.36,
+      "arm": [
+        140,
+        132
+      ],
+      "body": "#101a2e",
+      "rim": "#c8f0b8"
+    }
+  },
+  "cues": [
+    {
+      "id": "open",
+      "pos": 0.0,
+      "action": "深夜，小周在书桌前，手机亮起来"
+    },
+    {
+      "id": "buzz",
+      "pos": 0.045,
+      "role": "detail",
+      "sound": "message",
+      "action": "手机在桌上震动"
+    },
+    {
+      "id": "msg",
+      "pos": 0.08,
+      "action": "锁屏弹出：小黎「方案写好了吗？」"
+    },
+    {
+      "id": "try",
+      "pos": 0.11,
+      "action": "打「好的」"
+    },
+    {
+      "id": "del1",
+      "pos": 0.165,
+      "action": "删掉：太冷了"
+    },
+    {
+      "id": "add1",
+      "pos": 0.2,
+      "action": "改打「好的呀～」"
+    },
+    {
+      "id": "add2",
+      "pos": 0.25,
+      "action": "再补「哈哈」"
+    },
+    {
+      "id": "send1",
+      "pos": 0.3,
+      "role": "impact",
+      "fx": [
+        [
+          "tap",
+          0,
+          4,
+          {
+            "pitch": 1.2
+          }
+        ]
+      ],
+      "action": "发送"
+    },
+    {
+      "id": "msg2",
+      "pos": 0.35,
+      "sound": "message",
+      "action": "新消息：收到请回复"
+    },
+    {
+      "id": "try2",
+      "pos": 0.39,
+      "action": "打「收到」"
+    },
+    {
+      "id": "add3",
+      "pos": 0.43,
+      "action": "改打「收到啦～哈哈」"
+    },
+    {
+      "id": "send2",
+      "pos": 0.48,
+      "role": "impact",
+      "fx": [
+        [
+          "tap",
+          0,
+          4,
+          {
+            "pitch": 1.2
+          }
+        ]
+      ],
+      "action": "再次发送"
+    },
+    {
+      "id": "flood",
+      "pos": 0.53,
+      "action": "表情和「哈哈」开始堆起来"
+    },
+    {
+      "id": "pile1",
+      "pos": 0.555,
+      "action": "又掉下一个"
+    },
+    {
+      "id": "pile2",
+      "pos": 0.585,
+      "action": "越堆越高"
+    },
+    {
+      "id": "pile3",
+      "pos": 0.615,
+      "action": "快看不见手机了"
+    },
+    {
+      "id": "hold",
+      "pos": 0.66,
+      "role": "hold",
+      "min": 0.5,
+      "fx": [
+        [
+          "ping",
+          0,
+          2,
+          {
+            "pan": 0.1,
+            "pitch": 0.8
+          }
+        ]
+      ],
+      "action": "音乐收住：对面只回了一个「嗯」"
+    },
+    {
+      "id": "dread",
+      "pos": 0.7,
+      "action": "小周盯着那个「嗯」"
+    },
+    {
+      "id": "dread2",
+      "pos": 0.735,
+      "action": "脑内风暴：是不是生气了"
+    },
+    {
+      "id": "breath",
+      "pos": 0.77,
+      "role": "motion",
+      "action": "拇指悬在输入框上"
+    },
+    {
+      "id": "reveal",
+      "pos": 0.8,
+      "role": "impact",
+      "fx": [
+        [
+          "swish",
+          0,
+          4,
+          {
+            "pan": 0.2
+          }
+        ]
+      ],
+      "action": "切到对面：小黎也在删「嗯」"
+    },
+    {
+      "id": "delB",
+      "pos": 0.825,
+      "action": "小黎删掉「嗯」"
+    },
+    {
+      "id": "addB",
+      "pos": 0.852,
+      "action": "改打「嗯嗯！好的呀～哈哈」"
+    },
+    {
+      "id": "sendB",
+      "pos": 0.878,
+      "role": "impact",
+      "fx": [
+        [
+          "tap",
+          0,
+          4,
+          {
+            "pitch": 1.2
+          }
+        ]
+      ],
+      "action": "小黎发送"
+    },
+    {
+      "id": "office",
+      "pos": 0.9,
+      "action": "拉远：办公室里人人都在改消息"
+    },
+    {
+      "id": "wide",
+      "pos": 0.92,
+      "action": "再拉远：整层都一样"
+    },
+    {
+      "id": "black",
+      "pos": 0.94,
+      "role": "cut",
+      "action": "切黑"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "from": "open",
+      "set": "study",
+      "variant": "night",
+      "clock": "23:40",
+      "note": "深夜，小周在书桌前，手机亮起来",
+      "cam": [
+        [
+          "open",
+          [
+            960,
+            540,
+            1.0
+          ]
+        ],
+        [
+          "buzz",
+          [
+            1040,
+            560,
+            1.16
+          ]
+        ],
+        [
+          "msg",
+          [
+            1080,
+            580,
+            1.3
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "A",
+          "pose": "seated",
+          "at": "study.seat",
+          "hands": "A.rest",
+          "gaze": [
+            [
+              "open",
+              "study.desk_mid"
+            ],
+            [
+              "buzz",
+              "phone"
+            ]
+          ],
+          "tilt": [
+            [
+              "open",
+              0.04
+            ],
+            [
+              "buzz",
+              0.1
+            ],
+            [
+              "msg",
+              0.18
+            ]
+          ],
+          "lean": [
+            [
+              "open",
+              12
+            ],
+            [
+              "msg",
+              22
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "phone",
+          "at": "study.desk_mid",
+          "lit": "buzz",
+          "buzz": [
+            [
+              "buzz",
+              "buzz+10"
+            ],
+            [
+              "buzz+16",
+              "buzz+26"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "from": "msg",
+      "set": "phone_cu",
+      "mode": "lock",
+      "date": "12月18日 星期五",
+      "time": "23:41",
+      "note": "锁屏：小黎「方案写好了吗？」",
+      "notify": {
+        "sender": "小黎",
+        "message": "方案写好了吗？",
+        "at": "msg",
+        "label": "现在",
+        "icon": "#ff9f5a"
+      },
+      "cam": [
+        [
+          "msg",
+          [
+            960,
+            500,
+            1.2
+          ]
+        ],
+        [
+          "try",
+          [
+            960,
+            508,
+            1.32
+          ]
+        ]
+      ],
+      "fx": [
+        {
+          "type": "shake",
+          "from": "msg",
+          "amp": 5,
+          "len": 16
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "from": "try",
+      "set": "phone_cu",
+      "mode": "chat",
+      "note": "聊天特写：打「好的」，嫌冷删掉",
+      "chat": {
+        "title": "小黎",
+        "avatar": "#ff9f5a",
+        "msgs": [
+          {
+            "side": "in",
+            "text": "方案写好了吗？",
+            "at": "msg"
+          },
+          {
+            "side": "out",
+            "text": "好的呀～哈哈",
+            "at": "send1"
+          },
+          {
+            "side": "in",
+            "text": "收到请回复",
+            "at": "msg2"
+          },
+          {
+            "side": "out",
+            "text": "收到啦～哈哈",
+            "at": "send2"
+          }
+        ]
+      },
+      "input": {
+        "text": "好的",
+        "from": "try",
+        "clear": "del1"
+      },
+      "cam": [
+        [
+          "try",
+          [
+            960,
+            500,
+            1.2
+          ]
+        ]
+      ],
+      "props": [
+        {
+          "type": "backarrow",
+          "id": "back",
+          "at": [
+            560,
+            156
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "from": "add1",
+      "like": "s3",
+      "note": "改打「好的呀～」",
+      "input": {
+        "text": "好的呀～",
+        "from": "add1",
+        "clear": "add2"
+      }
+    },
+    {
+      "id": "s5",
+      "from": "add2",
+      "like": "s3",
+      "note": "再补「哈哈」",
+      "input": {
+        "text": "好的呀～哈哈",
+        "from": "add2",
+        "clear": "send1"
+      }
+    },
+    {
+      "id": "s6",
+      "from": "send1",
+      "like": "s3",
+      "note": "发送出去",
+      "input": null
+    },
+    {
+      "id": "s7",
+      "from": "msg2",
+      "like": "s3",
+      "note": "新消息：收到请回复；打「收到」",
+      "input": {
+        "text": "收到",
+        "from": "try2",
+        "clear": "add3"
+      }
+    },
+    {
+      "id": "s8",
+      "from": "add3",
+      "like": "s3",
+      "note": "改打「收到啦～哈哈」",
+      "input": {
+        "text": "收到啦～哈哈",
+        "from": "add3",
+        "clear": "send2"
+      }
+    },
+    {
+      "id": "s9",
+      "from": "send2",
+      "set": "study",
+      "variant": "night",
+      "clock": "23:47",
+      "note": "表情包和「哈哈」越堆越多",
+      "cam": [
+        [
+          "send2",
+          [
+            1020,
+            540,
+            1.12
+          ]
+        ],
+        [
+          "hold",
+          [
+            1080,
+            500,
+            1.34
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "A",
+          "pose": "seated",
+          "at": "study.seat",
+          "gaze": "phone",
+          "tilt": [
+            [
+              "send2",
+              0.16
+            ],
+            [
+              "hold",
+              0.26
+            ]
+          ],
+          "lean": [
+            [
+              "send2",
+              24
+            ],
+            [
+              "hold",
+              32
+            ]
+          ],
+          "hands": [
+            [
+              "send2",
+              "A.read~type"
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "phone",
+          "held_by": "A",
+          "lit": true,
+          "glow": [
+            [
+              "send2",
+              0.3
+            ],
+            [
+              "hold",
+              0.36
+            ]
+          ]
+        },
+        {
+          "type": "sign",
+          "id": "p1",
+          "at": [
+            1190,
+            600
+          ],
+          "text": "哈哈",
+          "size": 56,
+          "color": "#ffffff",
+          "bg": "#ff7762",
+          "drop": {
+            "at": "flood",
+            "h": 900
+          }
+        },
+        {
+          "type": "sticker",
+          "id": "e1",
+          "at": [
+            1330,
+            560
+          ],
+          "r": 58,
+          "drop": {
+            "at": "flood",
+            "h": 800
+          }
+        },
+        {
+          "type": "sign",
+          "id": "p2",
+          "at": [
+            1470,
+            600
+          ],
+          "text": "呀～",
+          "size": 56,
+          "color": "#ffffff",
+          "bg": "#66dafa",
+          "drop": {
+            "at": "pile1",
+            "h": 1100
+          }
+        },
+        {
+          "type": "sign",
+          "id": "p3",
+          "at": [
+            1260,
+            500
+          ],
+          "text": "好哒",
+          "size": 52,
+          "color": "#ffffff",
+          "bg": "#8a62c4",
+          "drop": {
+            "at": "pile1",
+            "h": 1000
+          }
+        },
+        {
+          "type": "sticker",
+          "id": "e2",
+          "at": [
+            1550,
+            520
+          ],
+          "r": 54,
+          "drop": {
+            "at": "pile2",
+            "h": 1200
+          }
+        },
+        {
+          "type": "sign",
+          "id": "p4",
+          "at": [
+            1090,
+            500
+          ],
+          "text": "哈哈哈",
+          "size": 60,
+          "color": "#ffffff",
+          "bg": "#ffca59",
+          "drop": {
+            "at": "pile2",
+            "h": 900
+          }
+        },
+        {
+          "type": "sticker",
+          "id": "e3",
+          "at": [
+            1190,
+            440
+          ],
+          "r": 52,
+          "drop": {
+            "at": "pile3",
+            "h": 1100
+          }
+        },
+        {
+          "type": "sign",
+          "id": "p5",
+          "at": [
+            1410,
+            470
+          ],
+          "text": "收到啦",
+          "size": 54,
+          "color": "#ffffff",
+          "bg": "#3aa6a6",
+          "drop": {
+            "at": "pile3",
+            "h": 1000
+          }
+        },
+        {
+          "type": "sign",
+          "id": "p6",
+          "at": [
+            1630,
+            590
+          ],
+          "text": "哈哈",
+          "size": 56,
+          "color": "#ffffff",
+          "bg": "#e07b3c",
+          "drop": {
+            "at": "pile3",
+            "h": 1200
+          }
+        },
+        {
+          "type": "sticker",
+          "id": "e4",
+          "at": [
+            1310,
+            420
+          ],
+          "r": 48,
+          "drop": {
+            "at": "hold",
+            "h": 900
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "from": "hold",
+      "set": "phone_cu",
+      "mode": "chat",
+      "note": "对面只回了一个字",
+      "chat": {
+        "title": "小黎",
+        "avatar": "#ff9f5a",
+        "msgs": [
+          {
+            "side": "in",
+            "text": "嗯",
+            "at": "hold"
+          }
+        ]
+      },
+      "cam": [
+        [
+          "hold",
+          [
+            960,
+            520,
+            1.25
+          ]
+        ],
+        [
+          "dread",
+          [
+            960,
+            540,
+            1.45
+          ]
+        ]
+      ],
+      "props": [
+        {
+          "type": "backarrow",
+          "id": "back",
+          "at": [
+            560,
+            156
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "from": "dread",
+      "set": "study",
+      "variant": "night",
+      "clock": "23:51",
+      "note": "小周盯着那个「嗯」，脑内风暴",
+      "cam": [
+        [
+          "dread",
+          [
+            900,
+            500,
+            1.45
+          ]
+        ],
+        [
+          "breath",
+          [
+            860,
+            480,
+            1.7
+          ]
+        ],
+        [
+          "reveal",
+          [
+            830,
+            470,
+            1.9
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "A",
+          "pose": "seated",
+          "at": "study.seat",
+          "gaze": "phone",
+          "tilt": [
+            [
+              "dread",
+              0.2
+            ],
+            [
+              "reveal",
+              0.3
+            ]
+          ],
+          "lean": [
+            [
+              "dread",
+              28
+            ],
+            [
+              "breath",
+              30
+            ],
+            [
+              "reveal",
+              18
+            ]
+          ],
+          "hands": [
+            [
+              "dread",
+              "A.read"
+            ],
+            [
+              "breath",
+              "A.read"
+            ],
+            [
+              "breath+10",
+              "A.read~type"
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "phone",
+          "held_by": "A",
+          "lit": true,
+          "glow": 0.32
+        }
+      ],
+      "fx": [
+        {
+          "type": "sweat",
+          "who": "A",
+          "from": "dread+8",
+          "to": "reveal-8"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "from": "reveal",
+      "set": "study",
+      "variant": "midnight",
+      "clock": "23:51",
+      "note": "镜头另一边：小黎也在删「嗯」",
+      "cam": [
+        [
+          "reveal",
+          [
+            960,
+            540,
+            1.0
+          ]
+        ],
+        [
+          "reveal+18",
+          [
+            850,
+            510,
+            1.5
+          ]
+        ],
+        [
+          "delB",
+          [
+            820,
+            490,
+            1.75
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "B",
+          "pose": "seated",
+          "at": "study.seat",
+          "gaze": "phone",
+          "hands": "B.read",
+          "tilt": [
+            [
+              "reveal",
+              0.06
+            ],
+            [
+              "reveal+12",
+              0.2
+            ]
+          ],
+          "lean": [
+            [
+              "reveal",
+              16
+            ],
+            [
+              "delB",
+              26
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "phone",
+          "held_by": "B",
+          "lit": true,
+          "glow": 0.4
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "at": "reveal"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "from": "delB",
+      "set": "phone_cu",
+      "mode": "chat",
+      "note": "小黎的聊天特写：删「嗯」，改打「嗯嗯！好的呀～哈哈」",
+      "chat": {
+        "title": "小周",
+        "avatar": "#66dafa",
+        "msgs": [
+          {
+            "side": "in",
+            "text": "好的呀～哈哈",
+            "at": "reveal"
+          },
+          {
+            "side": "out",
+            "text": "嗯嗯！好的呀～哈哈",
+            "at": "sendB"
+          }
+        ]
+      },
+      "input": {
+        "text": "嗯",
+        "from": "delB",
+        "clear": "addB"
+      },
+      "cam": [
+        [
+          "delB",
+          [
+            960,
+            500,
+            1.2
+          ]
+        ]
+      ],
+      "props": [
+        {
+          "type": "backarrow",
+          "id": "back",
+          "at": [
+            560,
+            156
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "from": "addB",
+      "like": "s13",
+      "note": "改打「嗯嗯！好的呀～哈哈」",
+      "input": {
+        "text": "嗯嗯！好的呀～哈哈",
+        "from": "addB",
+        "clear": "sendB"
+      }
+    },
+    {
+      "id": "s15",
+      "from": "sendB",
+      "like": "s13",
+      "note": "小黎发送",
+      "input": null,
+      "cam": [
+        [
+          "sendB",
+          [
+            960,
+            500,
+            1.2
+          ]
+        ],
+        [
+          "office",
+          [
+            960,
+            515,
+            1.3
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "s16",
+      "from": "office",
+      "set": "office",
+      "variant": "night",
+      "note": "拉远：办公室里每个人都在低头改消息",
+      "clock": [
+        [
+          "office",
+          "23:58"
+        ],
+        [
+          "black",
+          "23:59"
+        ]
+      ],
+      "cam": [
+        [
+          "office",
+          [
+            1100,
+            530,
+            1.34
+          ]
+        ],
+        [
+          "wide",
+          [
+            960,
+            540,
+            1.0
+          ],
+          "out"
+        ],
+        [
+          "black",
+          [
+            940,
+            546,
+            1.04
+          ]
+        ]
+      ],
+      "actors": [
+        {
+          "who": "A",
+          "pose": "seated",
+          "at": "office.seat",
+          "gaze": "phoneA",
+          "tilt": 0.18,
+          "lean": 22,
+          "hands": "A.read"
+        },
+        {
+          "who": "C",
+          "pose": "standing",
+          "at": [
+            1160,
+            470
+          ],
+          "gaze": "phoneC",
+          "tilt": 0.2,
+          "lean": 6,
+          "hands": "C.read"
+        },
+        {
+          "who": "B",
+          "pose": "standing",
+          "at": [
+            1450,
+            480
+          ],
+          "facing": -1,
+          "gaze": "phoneB",
+          "tilt": 0.2,
+          "lean": -6,
+          "hands": "B.read"
+        },
+        {
+          "who": "D",
+          "pose": "standing",
+          "at": [
+            1690,
+            470
+          ],
+          "gaze": "phoneD",
+          "tilt": 0.2,
+          "lean": 6,
+          "hands": "D.read"
+        }
+      ],
+      "props": [
+        {
+          "type": "phone",
+          "id": "phoneA",
+          "held_by": "A",
+          "lit": true,
+          "glow": 0.34
+        },
+        {
+          "type": "phone",
+          "id": "phoneC",
+          "held_by": "C",
+          "lit": true,
+          "glow": 0.34
+        },
+        {
+          "type": "phone",
+          "id": "phoneB",
+          "held_by": "B",
+          "lit": true,
+          "glow": 0.34
+        },
+        {
+          "type": "phone",
+          "id": "phoneD",
+          "held_by": "D",
+          "lit": true,
+          "glow": 0.34
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "from": "open+8",
+      "to": "msg-2",
+      "text": "深夜，一条消息亮起来。"
+    },
+    {
+      "from": "try+8",
+      "to": "add1-4",
+      "text": "打了两个字：好的。……太冷了吧。",
+      "pos": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "from": "add1+4",
+      "to": "add2-2",
+      "text": "再加点温度。",
+      "pos": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "from": "add2+4",
+      "to": "send1-2",
+      "text": "再补一个「哈哈」。",
+      "pos": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "from": "send2+16",
+      "to": "hold-6",
+      "text": "表情越加越多，多到不像自己。"
+    },
+    {
+      "from": "hold",
+      "to": "dread-2",
+      "text": "对面只回了「嗯」。"
+    },
+    {
+      "from": "dread+2",
+      "to": "dread2-2",
+      "text": "他是不是生气了？"
+    },
+    {
+      "from": "dread2+2",
+      "to": "reveal-2",
+      "text": "是不是我哪句说错了？"
+    },
+    {
+      "from": "reveal+12",
+      "to": "sendB-4",
+      "text": "原来两个人都在加。",
+      "pos": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "from": "sendB+4",
+      "to": "black-2",
+      "text": "原来，每个人都在加。",
+      "pos": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "from": "black+4",
+      "to": "black+120",
+      "text": "你不是在搞笑，你是在防御。",
+      "key": "防御",
+      "reveal": true,
+      "color": "gold"
+    }
+  ]
+}
