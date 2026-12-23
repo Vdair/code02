@@ -27,6 +27,14 @@ from .char_sprites import char_portrait
 from .concept_fx import mirror_crack, rose_dagger, seesaw_power
 from .fx_grade import cinema_grade, light_beam, spot_glow
 from .rig_actors import rig_actor
+from .shotcraft_fx import (
+    before_after_slider,
+    circle_match_iris,
+    doc_typewriter,
+    grain_dissolve,
+    scan_bracket_sweep,
+    spotlight_sweep,
+)
 from .ui_chat import compare_cards, dark_chat
 
 FX = {
@@ -59,6 +67,13 @@ FX = {
     "glitch_jolt": glitch_jolt,
     "letterbox_snap": letterbox_snap,
     "freeze_pulse": freeze_pulse,
+    # Shotcraft-ported storytelling FX (6 recipes)
+    "spotlight_sweep": spotlight_sweep,
+    "scan_bracket_sweep": scan_bracket_sweep,
+    "circle_match_iris": circle_match_iris,
+    "before_after_slider": before_after_slider,
+    "doc_typewriter": doc_typewriter,
+    "grain_dissolve": grain_dissolve,
     # grading & light
     "cinema_grade": cinema_grade,
     "light_beam": light_beam,
