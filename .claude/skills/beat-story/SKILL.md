@@ -14,7 +14,7 @@ description: 根据本地音乐和故事制作可编辑的二维卡点动画。�
 用本文件同目录的 engine/bs.py，优先项目 .venv 的 Python。新环境先跑 `bs.py doctor`，只补缺项。完整项目根目录有 install.py，可用 Python 创建项目虚拟环境并安装依赖。用户要求跑内置示例时用 --template homework 替代 --recipe，保留原镜头和角色。下文省略解释器和脚本路径。
 
 1. 确定观众先相信什么，最后看到什么。执行 `bs.py new episodes/片名 --music "音乐路径" --recipe short --seconds 20 --brief`，片长按需改。选角可先从项目根 `characters/cast.json` 取（可选）。多次堆积用 build-drop，重复数日用 repeat，长等待用 wait-reveal。音乐参数见下。需风扇、翻页、隔板时加 --extras。
-2. 先读新工程 film.json。缺什么用 `bs.py ref quick` 或一次查相关主题（sets actor props fx json motion custom revise）。避免通读指南和引擎。翻页示例在 quick。先用组件，缺关键动作再按 custom 写本集 custom.py。每集必须有一个 `dossier_cards` 抽牌段（shared/flow.py 已自动注册，写法见项目 AGENTS.md）；抽牌原型 `experiments/card-draw/render.py` 不要再复制接入。只有接口缺失或报错未解才查相关源码片段。
+2. 先读新工程 film.json（正式制作前须先写 `episodes/<工程>/script.md`）。缺什么用 `bs.py ref quick` 或一次查相关主题（sets actor props fx json motion custom revise）。避免通读指南和引擎。每集必须有一个 `dossier_cards` 抽牌段，并可直接使用 `shared/flow.py` 自动注册的高概念演绎 FX（`rose_dagger` / `mirror_crack` / `seesaw_power`）、暗黑对话/对比 UI（`dark_chat` / `compare_cards`）和运镜库（`punch_zoom` / `hit_shake` / `whip_pan` / `dutch_tilt` / `handheld`），详见项目 AGENTS.md；`experiments/card-draw/render.py` 不要再复制接入。只有接口缺失或报错未解才查相关源码片段。
 3. 一轮替换占位剧情、镜头、人物、道具、声音和字幕。cue 写 pos + role。动作有准备、接触和惯性，让落地、回头、切镜等实际变化踩拍。profile 用发型和配色区分人物；需要可动表演或立绘时用 `rig_actor` / `char_portrait`（可选）。闭眼、伏案、眼镜下滑见 ref actor。
 4. `bs.py build <工程>` 默认 960×540。查简报、check.jpg、story.srt 和 caption-beats.csv。按需 `bs.py still <工程> reveal-1 reveal` 防泄底。集中返修。交付成片、检查图、卡点表和可编辑工程路径，说明推算拍与试听范围。高清用 --width 1920。构建后跑 `.venv/bin/python scripts/check_episode.py <工程>`：抽牌段强制，非抽牌镜头 >8 秒会 FAIL。
 

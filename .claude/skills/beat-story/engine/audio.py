@@ -163,6 +163,36 @@ def mix(film, music_path, out_wav):
     fade0 = int(round(Q(film.end) * SR / fps))
     synth = {}
 
+    def _duck_music(m, fx, max_dip_db=7.5):
+        """Transient FX-triggered auto-ducking with brief hold so SFX punch clearly."""
+        n = len(m)
+        blk = 480  # 10 ms at 48 kHz
+        k = (n + blk - 1) // blk
+        pad = np.zeros(k * blk, dtype=np.float64)
+        fx_abs = np.abs(fx).max(axis=1)
+        pad[:n] = fx_abs
+        blk_rms = np.sqrt(np.mean(pad.reshape(k, blk) ** 2, axis=1) + 1e-12)
+        thr = max(0.015, float(np.percentile(blk_rms[blk_rms > 0], 55)) * 0.35) if np.any(blk_rms > 0) else 1.0
+        target_dip = np.clip((blk_rms - thr * 0.4) / max(thr * 1.2, 1e-6), 0.0, 1.0)
+        # Fast attack (10 ms), 80 ms hold, smooth release (~240 ms)
+        env = np.zeros(k, dtype=np.float64)
+        cur = 0.0
+        hold = 0
+        rel = math.exp(-blk / (SR * 0.24))
+        for j in range(k):
+            v = target_dip[j]
+            if v >= cur:
+                cur = v
+                hold = 8
+            elif hold > 0:
+                hold -= 1
+            else:
+                cur *= rel
+            env[j] = cur
+        centers = np.minimum(n - 1, np.arange(k) * blk + blk // 2)
+        dip_curve = np.interp(np.arange(n), centers, env)
+        return m * (10.0 ** (-max_dip_db * dip_curve / 20.0))[:, None]
+
     def build(gain):
         m = raw * gain
         pw = np.mean(m ** 2, axis=1)
@@ -180,17 +210,22 @@ def mix(film, music_path, out_wav):
                     y=reaction.sound(e,rng,SR)
                 else:
                     y=foley(e['sound'], e['pitch'], rng)
+                # Gentle soft-saturation fattens ultra-thin 18-20 dB crest transients
+                # (snap / tap / thud) so they actually read as punchy over music!
+                drive = 3.2 if e['sound'] in ('snap', 'tap', 'thud', 'shuffle', 'riffle') else 1.8
+                y = np.tanh(y * drive) / math.tanh(drive)
                 synth[i]=y[:count-a]
             y = synth[i]
             if e['level'] is not None:
                 amp = float(e['level'])
                 peak = 20 * math.log10(max(amp, 1e-9))
             else:
-                peak = max(rms, -45) + e['db']
+                peak = max(rms, -45) + e['db'] + 3.0
                 amp = 10 ** (peak / 20)
             fx[a:a + len(y)] += y[:, None] * amp * np.sqrt([1 - e['pan'], 1 + e['pan']])
             rows.append(dict(e, sample=a, music_db=round(rms, 1), peak_db=round(peak, 1), audible=peak >= rms))
-        return m, fx, rows
+        m_ducked = _duck_music(m, fx, max_dip_db=7.5)
+        return m_ducked, fx, rows
 
     gain, auto = film.gain, film.gain is None
     capped = False

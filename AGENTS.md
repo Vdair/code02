@@ -22,19 +22,33 @@
 - 旁白半身像取 `assets/characters/narrator_bust.jpg`（缺图时回落矢量剪影）。
 - `experiments/card-draw/render.py` 与 `episodes/emotion-intermittent/custom.py` 只作为样片/参考；**不要再复制 render.py 接入**。旧 `card_draw` FX 会被 `scripts/check_episode.py` 判 FAIL。
 
-## 人物与资产（可选，不强制）
+## 人物与资产（统一图层原则）
 
-角色建模已沉淀在仓库里，按场景选用，不强制每集都上：
+- **默认优先使用原生可动人物**（从 [characters/cast.json](characters/cast.json) 的 12 人设定里选角，把字段原样拷进 `film.json` 的 `cast`）：与 Beat Story 场景处在同一图层、同一光影，具备伏案、闭眼、前倾、伸手、回头等真实动作。
+- **严禁把纯黑底生图立绘（`char_portrait`）裸贴进亮景/家具中间**（易产生“PPT 贴纸感”与腰部悬空）。`char_portrait` 仅限纯暗调/虚化景深背景或有明确前景遮挡的胸像构图。
+- 需要背景图替换或可动剪影扩展时再选用 `backdrop_plate`（`assets/backdrops`）或 `rig_actor`（`shared/rig_actors.py`）。
 
-- 日常对话与室内场景：从 [characters/cast.json](characters/cast.json) 的 12 人设定里选角，把字段原样拷进 `film.json` 的 `cast`（name/hair/glasses/hoodie/tie/beard/girth/accent/cuff/body/rim/facing/scale/arm/hand）。自建角色也可以；`check_episode.py` 会报告库匹配数，但不卡。
-- 需要可动表演：`shared/rig_actors.py` 的 `rig_actor`（profile: xiao_zhou / lin_lan / director；支持 pos/lean/tilt/hand/breath）。
-- 需要高精度立绘：`shared/char_sprites.py` 的 `char_portrait`（name: char_a / char_b / char_c / narrator_bust）。
-- 背景图替换：`shared/backdrop.py` 的 `backdrop_plate`（assets/backdrops）。
-- 以上 FX 均由 `shared/flow.py` 自动注册，直接在镜头 `fx` 里写 `type`。
+## 标准化视觉演绎、运镜与音效（由 `shared/flow.py` 自动注册）
 
-## 验收入口
+所有模块均随仓库走、零硬编码本机路径、跨主机/跨 IDE 直接可用，直接在 `film.json` 镜头 `fx` 里写 `type`：
 
-构建前先跑 `bs.py check <工程>`；构建后跑 `.venv/bin/python scripts/check_episode.py episodes/<工程>`，再用 `bs.py still` 或 `check.jpg` 验证实际画面。抽牌段缺失（或仍用旧 `card_draw`）、非抽牌镜头超过 8 秒、场景数/占比不达标、硬编码主机路径都会 FAIL。
+- **抽牌模块（每集强制）**：`dossier_cards`（[shared/card_draw.py](shared/card_draw.py)），支持前置开头 `0.0s` 或中段钩子位。
+- **高概念视觉演绎（减少重复场景）**：[shared/concept_fx.py](shared/concept_fx.py)
+  - `rose_dagger`（糖衣刀子：夸奖外壳裂开露出暗红刀刃 + 隐藏贬低）
+  - `mirror_crack`（碎镜自信：重拍炸裂放射裂纹 + 白闪震动）
+  - `seesaw_power`（贬低抬高天平：红字重块逐个砸落，左沉右升）
+- **暗黑交互 UI**：[shared/ui_chat.py](shared/ui_chat.py)（`dark_chat` 拟真手持钛金属手机打字/红框删改/撤回、`compare_cards` 双边对比卡）。
+- **电影感运镜库**：[shared/camera_moves.py](shared/camera_moves.py)（`punch_zoom` 猛推闪光、`hit_shake` 阻尼震动、`whip_pan` 甩镜虚化、`dutch_tilt` 悬疑倾斜、`handheld` 呼吸微晃）。
+- **光影调色预设**：[shared/fx_grade.py](shared/fx_grade.py) + [shared/style_presets.json](shared/style_presets.json)（`cinema_grade` / `light_beam` / `spot_glow`）。
+- **音画穿透标准**：[.claude/skills/beat-story/engine/audio.py](.claude/skills/beat-story/engine/audio.py) 已内置 `tanh` 瞬态增厚 + 拟音 `+3 dB` + 带 80 ms 保持的 `-7.5 dB` 自动音乐闪避；**所有新增高概念 FX 必须实现 `dict` 格式的 `sfx_events(film, shot, spec)`**（字段：`frame / sound / db / pan / pitch / cue`），禁止返回 tuple。
+- **缓存提示**：`bs.py` 按本集 `film.json` / `custom.py` 计算镜头缓存；修改 `shared/*.py` 后，需在对应单集 `custom.py` 改一行版本注释触发重渲。
+
+## 标准制作流程（跨 IDE 统一 SOP）
+
+1. **先写剧本 `episodes/<工程>/script.md`，再写 `film.json`**：写清具体事件、证据链（不要只写抽象口号）、场景表与字幕稿（先演细节，金句留结尾）。
+2. **时长不固定**：按故事真实节奏自然设定 `music.seconds`（如 40s / 48s / 55s / 60s），不要死凑 60 秒。
+3. **写 `film.json`**：选角自 `characters/cast.json`；真实场景 ≥ 3（≥ 120s 至少 5），单场占比 ≤ 40%，非抽牌单镜 ≤ 8s（建议中位 ≤ 4.0s）；穿插 `dossier_cards`、`dark_chat`/`compare_cards`、高概念演绎 FX 与运镜 FX。
+4. **验收**：构建前 `bs.py check <工程>` → 构建 `bs.py build <工程>` → `.venv/bin/python scripts/check_episode.py episodes/<工程>` → 用 `bs.py still` / `check.jpg` 核验**实际画面**（检查无贴纸感、无文字遮挡/溢框）→ 确认后再 `--width 1920` 导出高清版。
 
 ## 参考判断
 
