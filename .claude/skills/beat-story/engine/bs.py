@@ -25,7 +25,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ENGINE = Path(__file__).resolve().parent
 SKILL = ENGINE.parent
-for _p in (SKILL / 'scripts', ENGINE):
+REPO_ROOT = SKILL.parents[2]
+for _p in (SKILL / 'scripts', ENGINE, REPO_ROOT):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 

@@ -9,7 +9,10 @@ SR=48000
 sounds={'tap':(.1,800,-390,.38,3,9),'thud':(.23,151,-99,.2,10,6),
         'snap':(.125,1550,-977,.76,2,9),'paper':(.31,850,-150,.95,4,3),
         'ping':(.46,1050,0,.015,1,5),'swish':(.32,300,-164,.9,12,2),
-        'tick':(.09,1940,-1104,.46,1,10),'slide':(.45,186,64,.76,15,3)}
+        'tick':(.09,1940,-1104,.46,1,10),'slide':(.45,186,64,.76,15,3),
+        # card-draw four-stage foley: tight crisp riffle/shuffle, metallic chime impact
+        'riffle':(.16,3200,-900,.98,2,10),'shuffle':(.14,1700,-420,.96,8,7),
+        'chime_impact':(1.55,620,0,.04,2,3.0)}
 SILENT_DB=-50
 def pcm(p):
     data=sp.check_output(['ffmpeg','-v','error','-i',str(p),'-ar',str(SR),'-ac','2','-f','f32le','-'])
@@ -21,8 +24,27 @@ def foley(kind,pitch,rng):
     if kind=='ping':tone+=.4*np.sin(2*np.pi*pitch*hz*2.01*t)
     noise=np.convolve(rng.standard_normal(len(t)),np.ones(k)/np.sqrt(k),mode='same')
     y=(tone*(1-hiss)+noise*hiss)*np.exp(-decay*t/length)
+    if kind in ('riffle','shuffle'):
+        # rapid card-flick clicks: noise flutter with crisp decays
+        n_clicks=8 if kind=='riffle' else 5
+        env=np.zeros_like(t)
+        for c in range(n_clicks):
+            tc=length*(0.04+0.90*c/max(1,n_clicks-1))
+            env+=np.exp(-((t-tc)/(0.006 if kind=='riffle' else 0.011))**2)*(0.65+0.35*((c*5)%7)/6.0)
+        hi=noise-np.convolve(noise,np.ones(24)/24.0,mode='same') if len(noise)>24 else noise
+        y=(hi*0.95+tone*0.12*(1-noise))*env
+    elif kind=='chime_impact':
+        # inharmonic metallic resonance tail (+ small strike transient)
+        y=np.zeros_like(t)
+        for mult,amp,dec in ((1.0,1.0,3.2),(2.76,.55,4.6),(5.40,.32,6.5),(8.93,.16,9.0),(13.3,.08,12.0)):
+            y+=amp*np.sin(2*np.pi*pitch*hz*mult*t+0.37*mult)*np.exp(-dec*t/length)
+        y+=0.20*noise*np.exp(-14*t/length)
+        y*=np.minimum(1.0,t/0.004)
     if kind in ('paper','slide','swish'):y*=np.sin(np.pi*t/length)**1.7
-    y[:18]*=np.linspace(0,1,18);y[-280:]*=np.linspace(1,0,280)
+    if kind in ('riffle','shuffle','chime_impact'):
+        y[-int(SR*0.01):]*=np.linspace(1,0,int(SR*0.01))
+    else:
+        y[:18]*=np.linspace(0,1,18);y[-280:]*=np.linspace(1,0,280)
     return y/max(np.max(abs(y)),1e-9)
 def write(dest,x):
     with wave.open(str(dest),'wb') as fd:

@@ -13,22 +13,28 @@
 - 构建前先检查场景/地点列表；构建后必须用 `bs.py still` 或 `check.jpg` 验证**实际画面**，不能只看 `film.json` 里的 `set` 名称。
 - 反例：`episodes/emotion-intermittent` 的 v02 成片 60 秒，12 个镜头里 5 个 `home` + 5 个 `phone_cu` + 2 个 `plain`，物理场景只有林溪家一个——不合规。以后遇到这种情况，优先改剧本和场景表，不用“引擎限制”解释。
 
-## 抽牌生成器入口
+## 抽牌模块（每集强制）
 
-“胸口爆卡 → 扇形展开 → 光扫高亮 → 选中卡推近 → 全屏标题”的抽牌效果已经有代码实现，位置：
+从仓库拉取后已经可用：`shared/card_draw.py` 的参数化抽牌 FX `dossier_cards`（胸口爆卡 → 扇形展开 → 光扫高亮 → 选中卡推近 → 全屏标题），由 `shared/flow.py` 自动注册进引擎，直接写在 `film.json` 的镜头 `fx` 里即可，不需要复制代码。
 
-- 生成器：[experiments/card-draw/render.py](experiments/card-draw/render.py)
-- 使用说明：[experiments/card-draw/README.md](experiments/card-draw/README.md)
-- 参考片分析：[analysis/ref-psychology/report.md](analysis/ref-psychology/report.md)
-- 单集接入示例：[episodes/emotion-intermittent/custom.py](episodes/emotion-intermittent/custom.py)
+- 生成器：[shared/card_draw.py](shared/card_draw.py)，注册入口：[shared/flow.py](shared/flow.py)
+- 每集至少 1 个抽牌段：镜头 `set` 用 `plain`，`fx` 写 `{"type": "dossier_cards", "from": "...", "to": "...", "cards": [...], "selected": 0, "accent": "#f4c95d", "prompt": "..."}`；抽牌段不计入真实场景、不稀释画面丰富度，前后内容仍要承担叙事推进。
+- 旁白半身像取 `assets/characters/narrator_bust.jpg`（缺图时回落矢量剪影）。
+- `experiments/card-draw/render.py` 与 `episodes/emotion-intermittent/custom.py` 只作为样片/参考；**不要再复制 render.py 接入**。旧 `card_draw` FX 会被 `scripts/check_episode.py` 判 FAIL。
 
-使用方式：
+## 人物与资产（可选，不强制）
 
-- 只渲染抽牌样片：`.venv/bin/python experiments/card-draw/render.py --video`（输出 `experiments/card-draw/out/card-draw-v1.mp4`）
-- 抽几帧检查：`.venv/bin/python experiments/card-draw/render.py --stills 1.5 5.2 5.5 7.2 8.4 9.2`
-- Beat Story 集成：把 `render.py` 复制为对应单集的 `card_render.py`，通过单集 `custom.py` 注册 `FX = {'card_draw': ...}`，在镜头 `fx` 中调用；参考 `episodes/emotion-intermittent/film.json` 的 s4。
+角色建模已沉淀在仓库里，按场景选用，不强制每集都上：
 
-注意：当前生成器是 10 秒、五张卡、固定标题/时间点的**原型**，变量写在代码里，不是现成参数化库。新选题要复用它时，先读 `README.md` 和 `render.py`，把卡片列表、选中卡、标题、时长和输出路径参数化后再接入；不要直接照搬“信息缺口/间歇性强化”的卡片内容。生成器使用程序绘制，不直接复用参考视频画面。
+- 日常对话与室内场景：从 [characters/cast.json](characters/cast.json) 的 12 人设定里选角，把字段原样拷进 `film.json` 的 `cast`（name/hair/glasses/hoodie/tie/beard/girth/accent/cuff/body/rim/facing/scale/arm/hand）。自建角色也可以；`check_episode.py` 会报告库匹配数，但不卡。
+- 需要可动表演：`shared/rig_actors.py` 的 `rig_actor`（profile: xiao_zhou / lin_lan / director；支持 pos/lean/tilt/hand/breath）。
+- 需要高精度立绘：`shared/char_sprites.py` 的 `char_portrait`（name: char_a / char_b / char_c / narrator_bust）。
+- 背景图替换：`shared/backdrop.py` 的 `backdrop_plate`（assets/backdrops）。
+- 以上 FX 均由 `shared/flow.py` 自动注册，直接在镜头 `fx` 里写 `type`。
+
+## 验收入口
+
+构建前先跑 `bs.py check <工程>`；构建后跑 `.venv/bin/python scripts/check_episode.py episodes/<工程>`，再用 `bs.py still` 或 `check.jpg` 验证实际画面。抽牌段缺失（或仍用旧 `card_draw`）、非抽牌镜头超过 8 秒、场景数/占比不达标、硬编码主机路径都会 FAIL。
 
 ## 参考判断
 

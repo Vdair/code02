@@ -13,7 +13,8 @@ from PIL import Image, ImageDraw
 
 ENGINE = Path(__file__).resolve().parent
 SKILL = ENGINE.parent
-for _p in (SKILL / 'scripts', ENGINE):
+REPO_ROOT = SKILL.parents[2]
+for _p in (SKILL / 'scripts', ENGINE, REPO_ROOT):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
@@ -187,6 +188,7 @@ class Film:
         self.sets, self.props, self.fxs = dict(kit.SETS), dict(kit.PROPS), dict(kit.FX)
         self.props.update(reaction.register(kit))
         self.motion = None
+        self._shared()
         self._custom()
         for part in (self._cast, self._music, self._cues):
             self.guard(part)
@@ -224,6 +226,22 @@ class Film:
             raise FilmError('film.json 无法建立时间线：检查 cues 和 music.end_cue')
 
     # ------------------------------------------------------------ parts
+    def _shared(self):
+        """Register the repo-wide shared FX layer; episode custom.py overrides later."""
+        flow_path = REPO_ROOT / 'shared' / 'flow.py'
+        if not flow_path.is_file():
+            return
+        try:
+            import shared.flow as flow
+        except Exception as e:  # noqa: BLE001
+            raise FilmError(f'shared/flow.py 加载失败：{type(e).__name__}: {e}')
+        for name, fn in getattr(flow, 'FX', {}).items():
+            g = fn
+            def _w(c, s, _g=g):
+                return _g(c, c.f, s)
+            _w.sfx_events = getattr(fn, 'sfx_events', None)
+            self.fxs[name] = (_w, getattr(fn, 'phase', 'fx'))
+
     def _custom(self):
         self.custom = self.ep / 'custom.py'
         if not self.custom.is_file():
@@ -241,7 +259,11 @@ class Film:
                 self.props[name] = kit.PropDef(kit.shape_geo, (lambda g: lambda c, s, _g: g(c, c.f, s))(fn),
                                                keys=set(getattr(fn, 'keys', ())) | {'*'})
         for name, fn in getattr(mod, 'FX', {}).items():
-            self.fxs[name] = ((lambda g: lambda c, s: g(c, c.f, s))(fn), getattr(fn, 'phase', 'fx'))
+            g = fn
+            def _cw(c, s, _g=g):
+                return _g(c, c.f, s)
+            _cw.sfx_events = getattr(fn, 'sfx_events', None)
+            self.fxs[name] = (_cw, getattr(fn, 'phase', 'fx'))
         anchors = getattr(mod, 'ANCHORS', {})
         for name, fn in getattr(mod, 'SETS', {}).items():
             if isinstance(fn, kit.SetDef):
@@ -884,6 +906,28 @@ class Film:
             for i, e in enumerate(fx):
                 self.guard(self._event_one, c, i, e)
         if self.motion: self.events.extend(self.motion.events)
+        # FX-owned sound schedules (e.g. dossier_cards four-stage foley)
+        for sh in self.shots:
+            for spec in (sh.spec.get('fx') or []):
+                if not isinstance(spec, dict):
+                    continue
+                wrap = self.fxs.get(spec.get('type'), (None, None))[0]
+                gen = getattr(wrap, 'sfx_events', None)
+                if gen is None:
+                    continue
+                try:
+                    extra = gen(self, sh, spec) or []
+                except Exception as exc:  # noqa: BLE001
+                    self.err(f"镜头 {sh.id}.fx.{spec.get('type')} 拟音失败：{type(exc).__name__}: {exc}")
+                    continue
+                for e in extra:
+                    if not isinstance(e, dict) or not isinstance(e.get('frame'), int) or 'sound' not in e:
+                        continue
+                    if not 0 <= e['frame'] < self.N:
+                        continue
+                    ev = dict(frame=e['frame'], sound=e['sound'], db=e.get('db', 5), pan=e.get('pan', 0),
+                              pitch=e.get('pitch', 1), level=e.get('level'), cue=e.get('cue', sh.id))
+                    self.events.append(ev)
         self.events.sort(key=lambda x: x['frame'])
 
     def _code_hash(self):
@@ -891,6 +935,15 @@ class Film:
         for p in (ENGINE / 'kit.py', ENGINE / 'reaction.py', ENGINE / 'midnight.py', ENGINE / 'film.py', SKILL / 'scripts' / 'rig.py', self.custom):
             if p.is_file():
                 h.update(p.read_bytes())
+        for folder, patterns in ((REPO_ROOT / 'shared', ('*.py', '*.json')), (REPO_ROOT / 'assets', ('*',))):
+            if not folder.is_dir():
+                continue
+            for pattern in patterns:
+                for p in sorted(folder.rglob(pattern)):
+                    if not p.is_file():
+                        continue
+                    h.update(str(p.relative_to(REPO_ROOT)).encode('utf8'))
+                    h.update(p.read_bytes())
         return h.hexdigest()[:12]
 
     # ------------------------------------------------------------ queries
