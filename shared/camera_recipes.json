@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "note": "Reusable camera recipe catalog for cross-IDE video production. Pick diverse moves matched to each shot's dramatic role instead of repeating the same zoom.",
+  "recipes": {
+    "hook_open": [
+      {"fx": "whip_pan", "use": "快节奏强切入开场"},
+      {"fx": "rack_focus", "use": "由虚拉实、悬疑开场"},
+      {"fx": "crash_zoom_punch", "mode": "overshoot", "use": "一拍急推锁定主角"}
+    ],
+    "tense_build": [
+      {"fx": "slow_creep", "use": "窒息压迫感持续缓推"},
+      {"fx": "dutch_tilt", "deg": 2.5, "use": "心理失衡、关系微妙倾斜"},
+      {"fx": "freeze_pulse", "use": "倒计时/停顿期心跳缩放"},
+      {"fx": "handheld", "use": "呼吸微晃消除静止僵硬"}
+    ],
+    "clue_or_retract": [
+      {"fx": "iris_focus", "use": "暗角聚光锁定关键线索/证据"},
+      {"fx": "glitch_jolt", "use": "消息撤回、认知刺痛、瞬间失真"},
+      {"fx": "crash_zoom_punch", "mode": "slam", "use": "重拍砸停特写"}
+    ],
+    "climax_reveal": [
+      {"fx": "letterbox_snap", "use": "黑边收拢拉满电影剧场感"},
+      {"fx": "punch_zoom", "use": "弹性猛推 + 闪光回弹"},
+      {"fx": "hit_shake", "use": "阻尼撞击震动"},
+      {"fx": "pullback_reveal", "use": "从误导近景拉远揭晓全局"},
+      {"fx": "split_flash", "use": "极短促白/暗红闪切"}
+    ],
+    "ending_calm": [
+      {"fx": "handheld", "amp": 5, "use": "微呼吸余韵"},
+      {"fx": "rack_focus", "mode": "out", "use": "焦点缓缓散开收束"},
+      {"fx": "pullback_reveal", "use": "缓慢拉远体现抽离与清醒"}
+    ]
+  }
+}

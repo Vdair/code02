@@ -38,7 +38,7 @@
   - `mirror_crack`（碎镜自信：重拍炸裂放射裂纹 + 白闪震动）
   - `seesaw_power`（贬低抬高天平：红字重块逐个砸落，左沉右升）
 - **暗黑交互 UI**：[shared/ui_chat.py](shared/ui_chat.py)（`dark_chat` 拟真手持钛金属手机打字/红框删改/撤回、`compare_cards` 双边对比卡）。
-- **电影感运镜库**：[shared/camera_moves.py](shared/camera_moves.py)（`punch_zoom` 猛推闪光、`hit_shake` 阻尼震动、`whip_pan` 甩镜虚化、`dutch_tilt` 悬疑倾斜、`handheld` 呼吸微晃）。
+- **电影感运镜库（14 种配方，每次生产按剧情节点抽取多样组合）**：[shared/camera_moves.py](shared/camera_moves.py) + 检索目录 [shared/camera_recipes.json](shared/camera_recipes.json)（`punch_zoom` / `crash_zoom_punch` 6f 急推过冲或砸停 / `slow_creep` 压迫缓推 / `pullback_reveal` 拉远揭晓 / `hit_shake` / `whip_pan` / `dutch_tilt` / `handheld` / `rack_focus` 虚实拉焦 / `iris_focus` 暗角聚光 / `split_flash` 闪切 / `glitch_jolt` 色散错位 / `letterbox_snap` 黑边收拢 / `freeze_pulse` 心跳脉冲）。
 - **光影调色预设**：[shared/fx_grade.py](shared/fx_grade.py) + [shared/style_presets.json](shared/style_presets.json)（`cinema_grade` / `light_beam` / `spot_glow`）。
 - **音画穿透标准**：[.claude/skills/beat-story/engine/audio.py](.claude/skills/beat-story/engine/audio.py) 已内置 `tanh` 瞬态增厚 + 拟音 `+3 dB` + 带 80 ms 保持的 `-7.5 dB` 自动音乐闪避；**所有新增高概念 FX 必须实现 `dict` 格式的 `sfx_events(film, shot, spec)`**（字段：`frame / sound / db / pan / pitch / cue`），禁止返回 tuple。
 - **缓存提示**：`bs.py` 按本集 `film.json` / `custom.py` 计算镜头缓存；修改 `shared/*.py` 后，需在对应单集 `custom.py` 改一行版本注释触发重渲。
