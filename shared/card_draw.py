@@ -38,7 +38,7 @@ _DEFAULT_CARDS = [
 
 _FOCAL = 1500.0          # pinhole focal length in px at 1920 width
 _CARD_W, _CARD_H = 248.0, 356.0
-_MODES = {"base": 1.0, "dim": 0.38, "dim_hi": 0.44, "active": 1.16,
+_MODES = {"base": 1.0, "dim": 0.34, "dim_hi": 0.56, "active": 1.52,
           "fade": 0.2, "blur": 0.18, "ghost": 0.55}
 _DECK_COUNT = 9
 _RIFFLE_STAGGER = 0.030
@@ -742,10 +742,15 @@ def _anchor_frame(film, f0, f1, spec) -> Optional[int]:
 
 
 def _selected_index(spec, n: int) -> int:
+    import hashlib
     if "selected_index" in spec:
         v = spec.get("selected_index")
     else:
-        v = spec.get("selected", n // 2)
+        v = spec.get("selected", "auto")
+    if v in (None, "auto", "random"):
+        seed = str(spec.get("title") or spec.get("prompt") or spec.get("label") or "")
+        h = int(hashlib.md5(seed.encode("utf-8")).hexdigest()[:8], 16)
+        return h % n
     try:
         return int(v) % n
     except (TypeError, ValueError):

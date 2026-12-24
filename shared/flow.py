@@ -26,6 +26,7 @@ from .card_draw import dossier_cards
 from .char_sprites import char_portrait
 from .concept_fx import mirror_crack, rose_dagger, seesaw_power
 from .fx_grade import cinema_grade, light_beam, spot_glow
+from .hoover_fx import calendar_loop, vortex_pull
 from .rig_actors import rig_actor
 from .shotcraft_fx import (
     before_after_slider,
@@ -74,6 +75,9 @@ FX = {
     "before_after_slider": before_after_slider,
     "doc_typewriter": doc_typewriter,
     "grain_dissolve": grain_dissolve,
+    # Hoovering / emotional reset metaphors
+    "vortex_pull": vortex_pull,
+    "calendar_loop": calendar_loop,
     # grading & light
     "cinema_grade": cinema_grade,
     "light_beam": light_beam,

@@ -46,9 +46,14 @@
 ## 标准制作流程（跨 IDE 统一 SOP）
 
 1. **先写剧本 `episodes/<工程>/script.md`，再写 `film.json`**：写清具体事件、证据链（不要只写抽象口号）、场景表与字幕稿（先演细节，金句留结尾）。
-2. **时长不固定**：按故事真实节奏自然设定 `music.seconds`（如 40s / 48s / 55s / 60s），不要死凑 60 秒。
-3. **写 `film.json`**：选角自 `characters/cast.json`；真实场景 ≥ 3（≥ 120s 至少 5），单场占比 ≤ 40%，非抽牌单镜 ≤ 8s（建议中位 ≤ 4.0s）；穿插 `dossier_cards`、`dark_chat`/`compare_cards`、高概念演绎 FX 与运镜 FX。
-4. **验收**：构建前 `bs.py check <工程>` → 构建 `bs.py build <工程>` → `.venv/bin/python scripts/check_episode.py episodes/<工程>` → 用 `bs.py still` / `check.jpg` 核验**实际画面**（检查无贴纸感、无文字遮挡/溢框）→ 确认后再 `--width 1920` 导出高清版。
+2. **禁止偷懒、禁止套固定模子**：
+   - 不得每集机械复用「`office` 开场 → `dark_chat` 打字 → `meeting` 摊牌 → `elevator` 关门」；按选题轮换骨架（`short` / `build-drop` / `repeat` / `wait-reveal` 或倒叙/隐喻主导）。
+   - **开头优先用真实人物情绪张力抓人**，避免用纯抽象几何/光球做冷开场；把高概念隐喻（如 `calendar_loop`、`before_after_slider`、`rose_dagger`、`mirror_crack`、`seesaw_power`）放在机制拆解段。
+   - **必须把选题讲透**：用具体生活细节演清“它是什么、怎么发生、为什么让人上钩、怎么破局”，绝不堆空泛口号。
+   - **抽牌槽位不固定居中**：`dossier_cards` 的 `selected` 省略或设为 `"auto"` / `"random"`（避免每集都放在中间 `2`）。
+3. **时长不固定**：按故事真实节奏自然设定 `music.seconds`（如 40s / 42s / 48s / 55s / 60s），不要死凑 60 秒。
+4. **写 `film.json`**：选角自 `characters/cast.json`；真实场景 ≥ 3（≥ 120s 至少 5），单场占比 ≤ 40%，非抽牌单镜 ≤ 8s（建议中位 ≤ 4.0s）；穿插 `dossier_cards`、高概念演绎 FX 与 `camera_recipes.json` 多样运镜 FX。
+5. **验收**：构建前 `bs.py check <工程>` → 构建 `bs.py build <工程>` → `.venv/bin/python scripts/check_episode.py episodes/<工程>` → 用 `bs.py still` / `check.jpg` 核验**实际画面**（检查无贴纸感、无文字遮挡/溢框）→ 确认后再 `--width 1920` 导出高清版。
 
 ## 参考判断
 
